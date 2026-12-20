@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Analysis · OsteoCare AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="transition-mask" aria-hidden="true"></div><div class="cursor" aria-hidden="true"></div><div class="cursor-dot" aria-hidden="true"></div>
+<canvas id="bg-canvas" aria-hidden="true"></canvas><div class="fog" aria-hidden="true"><i></i><i></i><i></i></div><div class="noise" aria-hidden="true"></div><div class="vignette" aria-hidden="true"></div>
+<header class="nav"><div class="container">
+  <a href="index.html" class="logo"><svg viewBox="0 0 32 32" fill="none" stroke="#00D9FF" stroke-width="1.8" stroke-linecap="round"><circle cx="16" cy="16" r="13" opacity=".5"/><path d="M16 8v16M8 16h16"/></svg><span>Osteo<em>Care</em> AI</span></a>
+  <ul class="menu" id="menu"><li><a href="index.html#about">About</a></li><li><a href="index.html#technology">Technology</a></li><li><a href="index.html#how">How it works</a></li><li><a href="register.html">Register</a></li><li><a href="monitor.html">Live monitor</a></li><li><a href="analysis.html">AI analysis</a></li><li><a href="dashboard.html">Dashboard</a></li><li><a href="help.html">Help</a></li><li class="tsize-m">Text size <button type="button" data-ts="-1" aria-label="Smaller text">A−</button><button type="button" data-ts="1" aria-label="Larger text">A+</button></li></ul>
+  <div class="nav-tools"><div class="tsize" role="group" aria-label="Text size"><button type="button" data-ts="-1" aria-label="Smaller text">A−</button><button type="button" data-ts="1" aria-label="Larger text">A+</button></div>
+  <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu">☰</button></div>
+</div></header>
+
+<main class="container" id="main">
+  <div class="page-head"><span class="eyebrow">AI analysis</span><h1>Preliminary <span class="grad">risk screening</span></h1></div>
+  <div id="src-banner" class="banner idle" role="status"></div>
+
+  <div class="mon-grid" style="margin-top:1rem">
+    <section class="glass card span5" style="min-height:360px"><h3>Scan</h3>
+      <div data-knee="scan" style="position:relative;height:320px"></div></section>
+    <section class="glass card span7"><h3>Processing</h3>
+      <div class="pbar"><b id="proc-bar" data-w="0"></b></div>
+      <ul class="proc-steps" id="proc-steps"><li>Load recorded session</li><li>Clean and window the signals</li><li>Extract gait and movement features</li><li>Apply screening rules</li><li>Prepare report</li></ul>
+      <canvas id="nn" class="nn-canvas" aria-label="Neural network visualisation (decorative)"></canvas>
+      <p style="font-size:.75rem;color:var(--muted)">The animation is illustrative. The current screening step uses simple rule-based thresholds, not a trained neural network.</p>
+    </section>
+
+    <section class="glass card span12 hidden" id="result">
+      <h3>Result: sensor-based risk screening</h3>
+      <div style="display:flex;gap:1.4rem;align-items:center;flex-wrap:wrap;margin-bottom:1rem"><span id="risk" class="risk-badge"></span><span id="rec" style="max-width:70ch"></span></div>
+      <div class="two-col">
+        <div><h3>Contributing factors</h3><ul id="flags" style="margin-left:1.1rem"></ul></div>
+        <div><h3>Knee movement measurements</h3><div class="metric-row" id="metrics"></div></div>
+      </div>
+      <div class="two-col" style="margin-top:1.2rem">
+        <div><h3>Gait symmetry</h3><div class="chart-wrap" style="height:200px"><canvas id="sym-chart"></canvas></div></div>
+        <div><h3>Pressure distribution (mean load)</h3><div class="chart-wrap" style="height:200px"><canvas id="press-chart"></canvas></div></div>
+      </div>
+      <div style="margin-top:1.2rem;display:flex;gap:.8rem;flex-wrap:wrap;align-items:end">
+        <div><label for="pat">Save to patient record</label><select id="pat"></select></div>
+        <button class="btn primary sm" id="btn-save">Save screening</button><a class="btn sm" href="dashboard.html">Open dashboard</a>
+        <span id="saved" class="hidden" style="color:var(--teal);font-size:.85rem" role="status"></span>
+      </div>
+    </section>
+
+    <section class="glass card span12 hidden" id="empty"><h3>No recorded session</h3>
+      <p class="lead" style="margin-bottom:1rem">Record a walking test on the Live monitor first, then come back here. To just preview this page you can load a synthetic session. It will be labelled simulated everywhere it appears.</p>
+      <div style="display:flex;gap:.8rem;flex-wrap:wrap"><a class="btn primary sm" href="monitor.html">Go to live monitor</a>
+        <select id="demo-kind" aria-label="Synthetic scenario"><option value="0">Synthetic: symmetric gait</option><option value="55">Synthetic: right-side unloading</option></select>
+        <button class="btn sm" id="btn-demo">Load synthetic session</button></div></section>
+
+    <section class="glass card span6"><h3>Stage 1: sensor-based risk screening</h3>
+      <p style="color:var(--muted);font-size:.9rem">Uses knee motion and foot pressure from wearable sensors during walking. It gives a <b style="color:var(--white)">preliminary indication</b> of whether a clinical evaluation is worth arranging. It cannot say whether a person has osteoarthritis or how severe it is.</p></section>
+    <section class="glass card span6"><h3>Stage 2: X-ray severity grading</h3>
+      <p style="color:var(--muted);font-size:.9rem">Severity (for example Kellgren–Lawrence grades 0–4) comes from a knee radiograph read by a clinician. <b style="color:var(--white)">Not performed here.</b> This stage is separate from the sensor screening above, and its results are never mixed with it.</p></section>
+    <section class="span12 disclaimer">OsteoCare AI is a research prototype and screening aid. It is not a medical device, gives no clinical diagnosis, and the thresholds used here are placeholders that have not been clinically validated. Always consult a qualified clinician.</section>
+  </div>
+</main>
+
+<script src="vendor/gsap/gsap.min.js"></script>
+<script src="vendor/gsap/ScrollTrigger.min.js"></script>
+<script src="vendor/chart/chart.umd.min.js"></script>
+<script src="js/main.js"></script>
+<script type="module" src="js/bg.js"></script>
+<script type="module" src="js/knee.js"></script>
+<script type="module" src="js/analysis.js"></script>
+</body>
+</html>

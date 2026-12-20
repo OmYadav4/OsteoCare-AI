@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live Monitor · OsteoCare AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="transition-mask" aria-hidden="true"></div><div class="cursor" aria-hidden="true"></div><div class="cursor-dot" aria-hidden="true"></div>
+<canvas id="bg-canvas" aria-hidden="true"></canvas><div class="fog" aria-hidden="true"><i></i><i></i><i></i></div><div class="noise" aria-hidden="true"></div><div class="vignette" aria-hidden="true"></div>
+<header class="nav"><div class="container">
+  <a href="index.html" class="logo"><svg viewBox="0 0 32 32" fill="none" stroke="#00D9FF" stroke-width="1.8" stroke-linecap="round"><circle cx="16" cy="16" r="13" opacity=".5"/><path d="M16 8v16M8 16h16"/></svg><span>Osteo<em>Care</em> AI</span></a>
+  <ul class="menu" id="menu"><li><a href="index.html#about">About</a></li><li><a href="index.html#technology">Technology</a></li><li><a href="index.html#how">How it works</a></li><li><a href="register.html">Register</a></li><li><a href="monitor.html">Live monitor</a></li><li><a href="analysis.html">AI analysis</a></li><li><a href="dashboard.html">Dashboard</a></li><li><a href="help.html">Help</a></li><li class="tsize-m">Text size <button type="button" data-ts="-1" aria-label="Smaller text">A−</button><button type="button" data-ts="1" aria-label="Larger text">A+</button></li></ul>
+  <div class="nav-tools"><div class="tsize" role="group" aria-label="Text size"><button type="button" data-ts="-1" aria-label="Smaller text">A−</button><button type="button" data-ts="1" aria-label="Larger text">A+</button></div>
+  <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu">☰</button></div>
+</div></header>
+
+<main class="container" id="main">
+  <div class="page-head"><span class="eyebrow">IoT live monitoring</span><h1>Live knee &amp; gait <span class="grad">monitor</span></h1></div>
+  <div id="banner" class="banner idle" role="status"></div>
+
+  <div class="glass toolbar">
+    <div class="seg" id="mode-seg" role="group" aria-label="Data source">
+      <button data-mode="sim" class="on">Simulated demo</button><button data-mode="live">ESP32 hardware</button>
+    </div>
+    <div id="live-controls" class="hidden" style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap">
+      <input id="ws-url" aria-label="WebSocket address" size="30"><button class="btn sm" id="btn-connect">Connect</button>
+    </div>
+    <div id="sim-controls" style="display:flex;gap:.8rem;align-items:center;flex-wrap:wrap">
+      <label style="margin:0">Right-side unloading <b id="asym-val" style="color:var(--white)">0%</b></label>
+      <input type="range" id="sim-asym" min="0" max="80" value="0" aria-label="Simulated right-side unloading">
+    </div>
+    <div style="margin-left:auto;display:flex;gap:.6rem;align-items:center">
+      <span class="big-num" id="timer" style="font-size:1.6rem" aria-label="Test timer">00:00.0</span>
+      <button class="btn primary sm" id="btn-start">Start test</button><button class="btn danger sm" id="btn-stop" disabled>Stop test</button>
+    </div>
+  </div>
+  <p id="save-note" class="disclaimer hidden" role="status" style="margin-bottom:1rem"></p>
+
+  <div class="mon-grid">
+    <section class="glass card span5" aria-label="Knee angle">
+      <h3>Live knee angle <span class="src-tag" style="font-weight:400;float:right;letter-spacing:.1em"></span></h3>
+      <div style="display:grid;grid-template-columns:1fr auto;align-items:center;gap:1rem">
+        <svg viewBox="0 0 200 260" style="max-height:300px;width:100%" role="img" aria-label="Leg diagram showing knee angle">
+          <path d="M100 130L100 14" stroke="#00D9FF" stroke-width="16" stroke-linecap="round" opacity=".9"/>
+          <g id="shank"><path d="M100 130L100 244" stroke="#00C9A7" stroke-width="14" stroke-linecap="round"/></g>
+          <circle cx="100" cy="130" r="14" fill="#050B14" stroke="#00D9FF" stroke-width="3"/>
+          <circle cx="100" cy="130" r="26" fill="none" stroke="#00D9FF" stroke-opacity=".3" stroke-dasharray="4 6"/>
+          <text x="100" y="8" fill="#8FA6BC" font-size="9" text-anchor="middle">THIGH</text>
+        </svg>
+        <div><div class="big-num"><span id="angle-num">--</span><small>°</small></div><small style="color:var(--muted)">knee flexion</small>
+          <div style="margin-top:1rem"><label for="pose">Pose preview (when idle)</label><input type="range" id="pose" min="0" max="90" value="0"></div></div>
+      </div>
+    </section>
+
+    <section class="glass card span7" aria-label="Foot pressure">
+      <h3>Foot pressure distribution <span class="src-tag" style="font-weight:400;float:right;letter-spacing:.1em"></span></h3>
+      <div style="display:flex;gap:2rem;justify-content:center;align-items:center;flex-wrap:wrap">
+        <figure style="text-align:center"><svg viewBox="0 0 100 200" width="120" role="img" aria-label="Left foot pressure zones">
+          <path d="M50 6c18-4 32 8 28 30-3 16 6 24 4 46-2 20-6 40-8 60-2 22-20 30-32 24-12-6-10-24-8-40 2-18-4-30-2-46 2-22 8-40 18-74z" fill="rgba(0,217,255,.04)" stroke="#00D9FF" stroke-opacity=".4"/>
+          <ellipse id="zone2" cx="52" cy="42" rx="22" ry="22" fill="rgba(0,217,255,.1)"/><ellipse id="zone1" cx="52" cy="102" rx="18" ry="24" fill="rgba(0,217,255,.1)"/><ellipse id="zone0" cx="48" cy="164" rx="18" ry="22" fill="rgba(0,217,255,.1)"/>
+          <text x="52" y="46" font-size="11" fill="#F5FAFF" text-anchor="middle" id="zv2">0</text><text x="52" y="106" font-size="11" fill="#F5FAFF" text-anchor="middle" id="zv1">0</text><text x="48" y="168" font-size="11" fill="#F5FAFF" text-anchor="middle" id="zv0">0</text></svg>
+          <figcaption style="color:var(--muted);font-size:.75rem;letter-spacing:.14em">LEFT</figcaption></figure>
+        <figure style="text-align:center"><svg viewBox="0 0 100 200" width="120" role="img" aria-label="Right foot pressure zones" style="transform:scaleX(-1)">
+          <path d="M50 6c18-4 32 8 28 30-3 16 6 24 4 46-2 20-6 40-8 60-2 22-20 30-32 24-12-6-10-24-8-40 2-18-4-30-2-46 2-22 8-40 18-74z" fill="rgba(0,217,255,.04)" stroke="#00D9FF" stroke-opacity=".4"/>
+          <ellipse id="zone5" cx="52" cy="42" rx="22" ry="22" fill="rgba(0,217,255,.1)"/><ellipse id="zone4" cx="52" cy="102" rx="18" ry="24" fill="rgba(0,217,255,.1)"/><ellipse id="zone3" cx="48" cy="164" rx="18" ry="22" fill="rgba(0,217,255,.1)"/></svg>
+          <figcaption style="color:var(--muted);font-size:.75rem;letter-spacing:.14em">RIGHT</figcaption></figure>
+        <div style="font-size:.8rem;color:var(--muted);max-width:170px">Forefoot, midfoot and heel zones. Brighter means more load (0–100).<div style="margin-top:.6rem">Right foot: heel <b id="zv3" style="color:var(--white)">0</b> · mid <b id="zv4" style="color:var(--white)">0</b> · fore <b id="zv5" style="color:var(--white)">0</b></div></div>
+      </div>
+    </section>
+
+    <section class="glass card span6"><h3>Accelerometer <span class="src-tag" style="font-weight:400;float:right"></span></h3><div class="chart-wrap"><canvas id="acc-chart" role="img" aria-label="Accelerometer chart"></canvas></div></section>
+    <section class="glass card span6"><h3>Gyroscope <span class="src-tag" style="font-weight:400;float:right"></span></h3><div class="chart-wrap"><canvas id="gyro-chart" role="img" aria-label="Gyroscope chart"></canvas></div></section>
+
+    <section class="glass card span6"><h3>Live gait analysis <span style="font-weight:400;color:var(--muted);float:right">last ~10 s</span></h3>
+      <div class="metric-row">
+        <div class="metric"><b id="g-steps">0</b><small>steps counted</small></div>
+        <div class="metric"><b id="g-cad">--</b><small>cadence (steps/min)</small></div>
+        <div class="metric"><b id="g-rom">--</b><small>knee ROM (°)</small></div>
+        <div class="metric"><b id="g-sym">--</b><small>L/R load asymmetry (%)</small></div>
+      </div></section>
+
+    <section class="glass card span6"><h3>Sensor status</h3>
+      <div class="status-list">
+        <div class="status off" id="st-link"><span class="dot"></span><div><small>Link</small><span>Idle</span></div></div>
+        <div class="status off" id="st-rate"><span class="dot"></span><div><small>Packet rate</small><span>--</span></div></div>
+        <div class="status off" id="st-motion"><span class="dot"></span><div><small>MPU6050 motion</small><span>No data</span></div></div>
+        <div class="status off" id="st-press"><span class="dot"></span><div><small>FSR pressure</small><span>No data</span></div></div>
+      </div>
+      <p style="margin-top:.8rem;font-size:.8rem;color:var(--muted)">Mode: <b id="mode-label"></b></p>
+    </section>
+
+    <section class="glass card span12"><h3>ESP32 packet format</h3>
+      <p style="color:var(--muted);font-size:.88rem">In hardware mode the page expects JSON text frames over WebSocket, about 20 per second. Frames missing a field are dropped, never filled in.</p>
+      <pre style="margin-top:.8rem;overflow-x:auto;font-size:.8rem;color:var(--cyan)">{"angle": 34.2, "acc": [0.1, 0.0, 1.0], "gyro": [1.2, -8.4, 0.3], "fsr": [12, 40, 55, 10, 38, 52]}</pre>
+      <p style="color:var(--muted);font-size:.8rem;margin-top:.5rem"><code>fsr</code> order: left heel, midfoot, forefoot, then right heel, midfoot, forefoot (0–100). Units: angle in degrees, acc in g, gyro in °/s.</p></section>
+  </div>
+</main>
+
+<script src="vendor/gsap/gsap.min.js"></script>
+<script src="vendor/gsap/ScrollTrigger.min.js"></script>
+<script src="vendor/chart/chart.umd.min.js"></script>
+<script src="js/main.js"></script>
+<script type="module" src="js/bg.js"></script>
+<script type="module" src="js/monitor.js"></script>
+</body>
+</html>
