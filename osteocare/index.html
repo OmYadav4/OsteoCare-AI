@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OsteoCare AI · Early Osteoarthritis Screening</title>
+<meta name="description" content="OsteoCare AI (SIH26004): AI-assisted early screening and mobility assessment for osteoarthritis using wearable IoT sensors.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="loader" aria-hidden="true"><div class="loader-inner">
+  <div class="loader-logo"><span style="animation-delay:.05s">O</span><span style="animation-delay:.1s">S</span><span style="animation-delay:.15s">T</span><span style="animation-delay:.2s">E</span><span style="animation-delay:.25s">O</span><span style="animation-delay:.3s">C</span><span style="animation-delay:.35s">A</span><span style="animation-delay:.4s">R</span><span style="animation-delay:.45s">E</span></div>
+  <div class="loader-bar"><b></b></div><div class="loader-pct">000 %</div></div></div>
+<div class="transition-mask" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"></div><div class="cursor-dot" aria-hidden="true"></div>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+<div class="fog" aria-hidden="true"><i></i><i></i><i></i></div><div class="noise" aria-hidden="true"></div><div class="vignette" aria-hidden="true"></div>
+
+<header class="nav"><div class="container">
+  <a href="index.html" class="logo" aria-label="OsteoCare AI home">
+    <svg viewBox="0 0 32 32" fill="none" stroke="#00D9FF" stroke-width="1.8" stroke-linecap="round"><circle cx="16" cy="16" r="13" opacity=".5"/><path d="M16 8v16M8 16h16"/></svg>
+    <span>Osteo<em>Care</em> AI</span></a>
+  <ul class="menu" id="menu">
+    <li><a href="#about">About</a></li><li><a href="#technology">Technology</a></li><li><a href="#how">How it works</a></li>
+    <li><a href="register.html">Register</a></li><li><a href="monitor.html">Live monitor</a></li><li><a href="analysis.html">AI analysis</a></li><li><a href="dashboard.html">Dashboard</a></li><li><a href="help.html">Help</a></li>
+    <li class="tsize-m">Text size <button type="button" data-ts="-1" aria-label="Smaller text">A−</button><button type="button" data-ts="1" aria-label="Larger text">A+</button></li>
+  </ul>
+  <div class="nav-tools"><div class="tsize" role="group" aria-label="Text size"><button type="button" data-ts="-1" aria-label="Smaller text">A−</button><button type="button" data-ts="1" aria-label="Larger text">A+</button></div>
+  <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu">☰</button></div>
+</div></header>
+
+<main id="main">
+<section class="hero" id="top"><div class="container hero-grid">
+  <div>
+    <span class="eyebrow">AI-powered healthcare technology</span>
+    <h1><span class="line"><span>Detect early.</span></span><span class="line"><span>Move better.</span></span><span class="line"><span>Live stronger.</span></span></h1>
+    <p class="lead">AI-powered early screening and mobility assessment for osteoarthritis, using wearable knee and foot sensors.</p>
+    <div class="hero-actions"><a class="btn primary" href="monitor.html">Start screening →</a><a class="btn" href="#technology">Explore technology</a></div>
+  </div>
+  <div class="hero-stage" aria-label="Interactive 3D model of a human knee joint">
+    <div class="knee-canvas" data-knee="hero"></div>
+    <div class="float-label glass" style="top:6%;right:2%"><b>Sensing</b>Knee angle · 6-axis IMU</div>
+    <div class="float-label glass" style="bottom:8%;left:0;animation-delay:-3s"><b>Sensing</b>Foot pressure · FSR</div>
+  </div>
+  <div class="scroll-ind"><i></i>Scroll</div>
+</div></section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track">
+  <span>Early screening</span><span>Wearable IoT</span><span>Gait analysis</span><span>Rural healthcare access</span><span>Explainable AI</span><span>SIH26004</span>
+  <span>Early screening</span><span>Wearable IoT</span><span>Gait analysis</span><span>Rural healthcare access</span><span>Explainable AI</span><span>SIH26004</span>
+</div></div>
+
+<section class="band" aria-label="AI scan overview"><picture><source srcset="assets/img/scan-banner.webp" type="image/webp"><img src="assets/img/scan-banner.jpg" width="2000" height="860" loading="lazy" decoding="async" alt="Glowing 3D knee joint model inside a holographic scanning ring" ></picture>
+  <div class="band-text reveal"><span class="eyebrow">Sensing, not guessing</span><h2>Your knee&rsquo;s movement, read in real time</h2><p>Wearable sensors capture how the joint bends and how weight is shared between both feet.</p></div></section>
+
+<section class="section" id="about"><div class="container about-grid">
+  <div class="about-stage reveal"><div class="knee-canvas" data-knee="about" style="position:absolute;inset:0"></div></div>
+  <div>
+    <span class="eyebrow reveal">About the project</span>
+    <h2 class="h2 reveal">Joint damage is quiet <span class="grad">until it isn't.</span></h2>
+    <p class="lead reveal">OsteoCare AI is a low-cost screening aid. It does not replace a doctor: it helps decide who should be sent for a clinical examination sooner.</p>
+    <div class="info-cards">
+      <div class="glass info-card tilt reveal"><span class="num">01</span><h3>What is osteoarthritis?</h3><p>A degenerative joint condition in which cartilage gradually wears down, causing pain, stiffness and reduced movement, most often in the knee.</p></div>
+      <div class="glass info-card tilt reveal"><span class="num">02</span><h3>Why early screening matters</h3><p>Earlier awareness gives more time for exercise, weight management and treatment decisions before mobility is badly affected.</p></div>
+      <div class="glass info-card tilt reveal"><span class="num">03</span><h3>Rural healthcare gap</h3><p>Specialists and imaging are often far from villages. A simple device that can be used locally helps decide who needs the trip.</p></div>
+      <div class="glass info-card tilt reveal"><span class="num">04</span><h3>Our proposed solution</h3><p>Wearable sensors capture knee motion and foot pressure while walking; software turns them into a preliminary, explainable risk indication.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="section" style="padding-top:0"><div class="container"><figure class="cine reveal"><picture><source srcset="assets/img/joint-comparison.webp" type="image/webp"><img src="assets/img/joint-comparison.jpg" width="1600" height="800" loading="lazy" decoding="async" alt="Schematic comparing a healthy knee joint with thick cartilage and a worn joint with thin cartilage and bone spurs" ></picture>
+  <figcaption>Healthy joint (left) and a joint with cartilage wear (right)<small>Illustrative schematic only. It is not a patient scan or a diagnosis.</small></figcaption></figure></div></section>
+
+<section class="section" id="technology"><div class="container">
+  <span class="eyebrow reveal">Technology</span>
+  <h2 class="h2 reveal">From sensor to <span class="grad">screening report.</span></h2>
+  <p class="lead reveal">Hover or focus a component to see what it does and how data flows through the system.</p>
+  <div class="glass pipeline reveal" aria-label="Data flow">
+    <div class="pnode">Sensors</div><div class="pline"></div><div class="pnode">ESP32</div><div class="pline"></div><div class="pnode">Python backend</div><div class="pline"></div><div class="pnode">AI model</div><div class="pline"></div><div class="pnode">Dashboard</div>
+  </div>
+  <div class="tech-layout">
+    <div class="comp-grid">
+      <div class="glass comp reveal" data-key="esp32"><svg viewBox="0 0 120 92"><rect class="fl" x="22" y="14" width="76" height="64" rx="6"/><rect class="st" x="44" y="28" width="32" height="30" rx="3"/><path class="st" d="M30 14v-8M42 14v-8M54 14v-8M66 14v-8M78 14v-8M90 14v-8M30 78v8M42 78v8M54 78v8M66 78v8M78 78v8M90 78v8"/></svg><h3>ESP32 controller</h3></div>
+      <div class="glass comp reveal" data-key="mpu"><svg viewBox="0 0 120 92"><rect class="fl" x="30" y="22" width="60" height="48" rx="5"/><circle class="st" cx="60" cy="46" r="12"/><path class="st" d="M60 46l9-9M40 30h6M40 62h6M74 62h6"/><path class="st" d="M20 22l10 0M20 70h10"/></svg><h3>MPU6050 motion</h3></div>
+      <div class="glass comp reveal" data-key="fsr"><svg viewBox="0 0 120 92"><circle class="fl" cx="60" cy="40" r="26"/><circle class="st" cx="60" cy="40" r="14"/><path class="st" d="M52 66v20M68 66v20"/></svg><h3>FSR pressure</h3></div>
+      <div class="glass comp reveal" data-key="wear"><svg viewBox="0 0 120 92"><path class="fl" d="M42 6h36l-4 28 6 24-6 30H46l-6-30 6-24z"/><path class="st" d="M44 30h32M46 56h28"/><circle class="st" cx="60" cy="43" r="5"/></svg><h3>Smart knee wearable</h3></div>
+      <div class="glass comp reveal" data-key="insole"><svg viewBox="0 0 120 92"><path class="fl" d="M50 6c14-4 26 6 22 24-2 12 6 18 4 34-2 14-14 24-26 20-10-3-10-18-8-28 3-16-2-20 2-34 2-8 4-14 6-16z"/><circle class="st" cx="56" cy="74" r="5"/><circle class="st" cx="56" cy="40" r="5"/><circle class="st" cx="60" cy="18" r="5"/></svg><h3>Smart insole</h3></div>
+      <div class="glass comp reveal" data-key="cam"><svg viewBox="0 0 120 92"><rect class="fl" x="18" y="26" width="64" height="42" rx="6"/><circle class="st" cx="50" cy="47" r="12"/><path class="st" d="M82 40l22-10v34L82 54"/></svg><h3>Camera gait analysis</h3></div>
+    </div>
+    <aside class="glass panel reveal" id="tech-panel" aria-live="polite"><span class="eyebrow">Component</span><h3></h3><p></p><ul></ul></aside>
+  </div>
+  <div class="fig-row flip"><figure class="cine reveal"><picture><source srcset="assets/img/smart-wearable.webp" type="image/webp"><img src="assets/img/smart-wearable.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="Illustration of a knee sleeve with two motion sensors wired to an ESP32 controller" ></picture><figcaption>Smart knee wearable<small>Illustration of the planned design, not a photo of a finished device.</small></figcaption></figure>
+    <div class="reveal"><span class="eyebrow">Wearable</span><h3>Two small sensors. One small controller.</h3><p>One motion sensor sits on the thigh and one on the shin. The ESP32 reads both, and the insoles, and sends the data over Wi-Fi.</p></div></div>
+</div></section>
+
+<section class="section" id="how"><div class="container">
+  <span class="eyebrow reveal">How it works</span>
+  <h2 class="h2 reveal">Seven steps, <span class="grad">about ten minutes.</span></h2>
+  <div class="fig-row"><div class="reveal"><span class="eyebrow">Walking assessment</span><h3>Every step leaves a pattern</h3><p>Stride timing, knee bend and how weight moves from heel to toe are compared between the left and right leg.</p></div>
+    <figure class="cine reveal"><picture><source srcset="assets/img/gait-analysis.webp" type="image/webp"><img src="assets/img/gait-analysis.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Glowing walking figure with motion trails and sensor points at the knee and feet" ></picture><figcaption>Gait capture<small>Illustration of the measurement idea.</small></figcaption></figure></div>
+  <div class="timeline">
+    <div class="tl-line"><div class="tl-fill"></div><div class="tl-dot"></div></div>
+    <article class="glass step"><div><span class="n">STEP 01</span><h3>Patient registration</h3><p>Name, age, sex, height, weight and any reported knee symptoms are recorded.</p></div><div class="ico"><svg viewBox="0 0 96 96"><circle cx="48" cy="32" r="14"/><path d="M20 80c2-18 14-26 28-26s26 8 28 26"/></svg></div></article>
+    <article class="glass step"><div><span class="n">STEP 02</span><h3>Wearable device setup</h3><p>The knee sleeve and insoles are fitted, and the ESP32 is powered and linked to the system.</p></div><div class="ico"><svg viewBox="0 0 96 96"><rect x="24" y="24" width="48" height="48" rx="6"/><path d="M36 24v-8M48 24v-8M60 24v-8M36 72v8M48 72v8M60 72v8"/></svg></div></article>
+    <article class="glass step"><div><span class="n">STEP 03</span><h3>Knee movement test</h3><p>Guided bends and extensions measure the range of motion of each knee.</p></div><div class="ico"><svg viewBox="0 0 96 96"><path d="M48 12v34l22 28"/><circle cx="48" cy="46" r="4"/><path d="M48 46a22 22 0 0 1 14-20" opacity=".6"/></svg></div></article>
+    <article class="glass step"><div><span class="n">STEP 04</span><h3>Walking assessment</h3><p>The person walks a short distance while stride timing and loading are recorded.</p></div><div class="ico"><svg viewBox="0 0 96 96"><circle cx="48" cy="16" r="7"/><path d="M48 24v26l-14 24M48 50l14 24M48 32l-16 12M48 32l16 14"/></svg></div></article>
+    <article class="glass step"><div><span class="n">STEP 05</span><h3>IoT data collection</h3><p>Motion and pressure samples stream to the backend over Wi-Fi in real time.</p></div><div class="ico"><svg viewBox="0 0 96 96"><path d="M16 60a46 46 0 0 1 64 0M28 70a30 30 0 0 1 40 0M40 80a14 14 0 0 1 16 0"/></svg></div></article>
+    <article class="glass step"><div><span class="n">STEP 06</span><h3>AI risk analysis</h3><p>Gait and movement features are extracted and compared against screening criteria.</p></div><div class="ico"><svg viewBox="0 0 96 96"><circle cx="20" cy="30" r="6"/><circle cx="20" cy="66" r="6"/><circle cx="48" cy="20" r="6"/><circle cx="48" cy="48" r="6"/><circle cx="48" cy="76" r="6"/><circle cx="76" cy="48" r="6"/><path d="M26 30l16-10M26 30l16 18M26 66l16-18M26 66l16 10M54 20l16 28M54 48h16M54 76l16-28"/></svg></div></article>
+    <article class="glass step"><div><span class="n">STEP 07</span><h3>Screening report</h3><p>A preliminary risk category with the contributing factors, and a recommendation on seeking clinical evaluation.</p></div><div class="ico"><svg viewBox="0 0 96 96"><path d="M26 12h30l16 16v56H26z"/><path d="M56 12v16h16M36 48h28M36 60h28M36 72h18"/></svg></div></article>
+  </div>
+</div></section>
+
+<section class="section"><div class="container">
+  <div class="stats">
+    <div class="glass stat reveal"><b data-count="7">0</b><span>step screening workflow</span></div>
+    <div class="glass stat reveal"><b data-count="3">0</b><span>pressure zones per foot</span></div>
+    <div class="glass stat reveal"><b data-count="6">0</b><span>motion axes per sensor</span></div>
+    <div class="glass stat reveal"><b data-count="2">0</b><span>modes: hardware and simulated demo</span></div>
+  </div>
+  <p class="lead reveal" style="margin-top:1.4rem;font-size:.9rem">These figures describe the system design only. OsteoCare AI has not yet been clinically validated, and no accuracy figure is claimed.</p>
+</div></section>
+
+<section class="section"><div class="container"><div class="glass glow-border cta-box cta-bg reveal">
+  <span class="eyebrow">Try it</span><h2>See the monitor in action</h2>
+  <p class="lead" style="margin:0 auto">Run a clearly labelled simulated walking test, or connect an ESP32.</p>
+  <div class="hero-actions"><a class="btn primary" href="monitor.html">Open live monitor →</a><a class="btn" href="dashboard.html">Patient dashboard</a></div>
+</div></div></section>
+</main>
+
+<footer class="footer"><canvas id="net-canvas" aria-hidden="true"></canvas><div class="container">
+  <div class="footer-brand" aria-hidden="true">OsteoCare AI</div>
+  <div class="footer-grid">
+    <div><h4>OsteoCare AI</h4><p>AI-assisted early detection system for osteoarthritis. A screening aid, not a diagnostic device.</p></div>
+    <div><h4>Explore</h4><ul><li><a href="#about">About</a></li><li><a href="#technology">Technology</a></li><li><a href="#how">How it works</a></li></ul></div>
+    <div><h4>Platform</h4><ul><li><a href="register.html">Register</a></li><li><a href="monitor.html">Live monitor</a></li><li><a href="analysis.html">AI analysis</a></li><li><a href="dashboard.html">Dashboard</a></li><li><a href="help.html">Help &amp; support</a></li></ul></div>
+    <div><h4>Project</h4><ul><li>Reference: SIH26004</li><li>Built with Three.js, GSAP, Chart.js</li><li>IoT: ESP32, MPU6050, FSR</li><li>Contact: <em>add team email</em></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© <span id="yr">2026</span> OsteoCare AI · SIH26004</span><span>Not a medical device. Consult a qualified clinician.</span></div>
+</div></footer>
+
+<script src="vendor/gsap/gsap.min.js"></script>
+<script src="vendor/gsap/ScrollTrigger.min.js"></script>
+<script src="js/main.js"></script>
+<script type="module" src="js/bg.js"></script>
+<script type="module" src="js/knee.js"></script>
+</body>
+</html>
