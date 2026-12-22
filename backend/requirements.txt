@@ -3,3 +3,7 @@ pyserial
 pandas
 scikit-learn
 joblib
+tensorflow==2.20.0
+numpy
+pillow
+huggingface_hub
