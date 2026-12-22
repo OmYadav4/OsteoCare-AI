@@ -1,0 +1,5 @@
+flask
+pyserial
+pandas
+scikit-learn
+joblib
