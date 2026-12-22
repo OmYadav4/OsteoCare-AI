@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Camera Gait · OsteoCare AI</title>
+<link rel="stylesheet" href="gait.css">
+</head>
+<body>
+<main>
+<nav><a href="../index.html">OsteoCare AI</a> <a href="../live-monitor/monitor.html">Live monitor</a> <a href="../analysis.html">AI analysis</a></nav>
+<h1>Camera gait</h1>
+<p>Keep the camera still and side-on, about 3–4 m away, with your whole body visible. Record one walk in each direction.</p>
+<div class="bar">
+<button id="cam">Start camera</button><button id="rec" disabled>Start recording</button>
+<button id="csv" disabled>Download angles (CSV)</button><a id="vid" hidden>Download video</a>
+</div>
+<label><input type="checkbox" id="consent"> The person in the video agrees to this recording being saved</label>
+<p id="msg" role="status">Camera is off.</p>
+<div class="stage"><video id="video" playsinline muted></video><canvas id="overlay"></canvas></div>
+<p>Estimated knee flexion now: <b id="angle">--</b></p>
+<table>
+<thead><tr><th>Leg</th><th>Knee ROM</th><th>Max flexion</th><th>Cadence (steps/min)</th></tr></thead>
+<tbody><tr id="left"><td>Left</td><td>--</td><td>--</td><td>--</td></tr><tr id="right"><td>Right</td><td>--</td><td>--</td><td>--</td></tr></tbody>
+</table>
+<p>Left and right ROM difference: <b id="diff">--</b></p>
+<p><small>Estimates from a single camera. This does not diagnose osteoarthritis.</small></p>
+</main>
+<script type="module" src="gait.js"></script>
+</body>
+</html>
