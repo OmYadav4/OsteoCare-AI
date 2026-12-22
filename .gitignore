@@ -1,0 +1,4 @@
+backend/sessions.db
+backend/models/model_knee_02.h5
+backend/models/.cache/
+__pycache__/
